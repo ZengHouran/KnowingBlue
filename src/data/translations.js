@@ -206,7 +206,7 @@ export const metaByLanguage = {
     homeDescription:
       "KnowingBlue - 专注于感性与认知心理相关的创意工作室，以感性、品味、触达为核心理念。",
     visionDescription:
-      "了解KnowingBlue的愿景 - 一封写给来访者的信。来自专注感性与认知心理的创意工作室，以感性、品味、触达为核心理念。",
+      "了解 KnowingBlue 的愿景 - 一封写给来访者的信。来自专注感性与认知心理的创意工作室，以感性、品味、触达为核心理念。",
     worksTitle: "作品 - KnowingBlue",
     worksDescription:
       "KnowingBlue 的作品 - 由曾厚然打造的 iOS 应用：Androvia、SolarFocus、Zemi Note、App Collector、Glint、Appilot 等。",
