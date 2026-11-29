@@ -40,17 +40,11 @@ const {
           as="article"
           v-for="(app, index) in filteredApps"
           :key="app.id"
+          :blur="16"
+          :saturation="100"
           class="app-card fade-in"
           :data-delay="120 + (index % 3) * 90"
         >
-          <template #background>
-            <div class="app-card-gradient">
-              <div
-                class="app-card-gradient__image"
-                :style="{ backgroundImage: `url(${app.icon})` }"
-              ></div>
-            </div>
-          </template>
           <img class="app-icon" :src="app.icon" :alt="app.name[language]" loading="lazy" />
           <h3 class="app-name">{{ app.name[language] }}</h3>
           <p class="app-tagline">{{ app.tagline[language] }}</p>

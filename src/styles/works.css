@@ -93,8 +93,8 @@
 }
 
 .app-card {
-  --glass-tint: 0.4;
-  color: var(--ink);
+  --glass-tint: 0.78;
+  color: #475569;
   transition:
     opacity 700ms ease-out,
     transform 320ms ease,
@@ -107,53 +107,40 @@
   padding: 26px 26px 22px;
 }
 
-.app-card-gradient {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 320ms ease;
-}
-
-.app-card-gradient__image {
-  position: absolute;
-  inset: -44px;
-  background: #293b49 center / cover no-repeat;
-  filter: blur(36px) saturate(1.45);
-}
-
-.app-card-gradient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg, rgba(10, 18, 32, 0.42), rgba(10, 18, 32, 0.64));
+.app-card .liquid-glass__finish {
+  transition: background 260ms ease;
 }
 
 .app-name,
 .app-tagline,
 .app-store-link {
-  transition: color 320ms ease;
+  transition: color 260ms ease;
 }
 
 .app-meta {
-  transition: border-color 320ms ease;
+  transition: border-color 260ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .app-card:hover .app-card-gradient {
-    opacity: 1;
+  .app-card:hover .liquid-glass__finish {
+    background: rgba(255, 255, 255, 0.95);
   }
 
   .app-card:hover .app-name,
   .app-card:hover .app-store-link {
-    color: #ffffff;
+    color: #0f172a;
+  }
+
+  .app-card:hover .app-store-link:hover {
+    color: #1d4ed8;
   }
 
   .app-card:hover .app-tagline {
-    color: rgba(255, 255, 255, 0.9);
+    color: #334155;
   }
 
   .app-card:hover .app-meta {
-    border-top-color: rgba(255, 255, 255, 0.24);
+    border-top-color: rgba(15, 23, 42, 0.1);
   }
 }
 
@@ -169,7 +156,7 @@
 
 .app-name {
   margin: 0 0 8px;
-  color: #ffffff;
+  color: #475569;
   font-size: 18.5px;
   font-weight: 600;
   line-height: 1.35;
@@ -180,7 +167,7 @@
 .app-tagline {
   flex: 1;
   margin: 0 0 20px;
-  color: #ffffff;
+  color: #475569;
   font-size: 13.5px;
   line-height: 1.68;
   letter-spacing: 0;
@@ -195,7 +182,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #1645a0;
+  color: #475569;
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: 0;
@@ -206,7 +193,7 @@
   transition: transform 200ms ease;
 }
 .app-store-link:hover {
-  color: #123579;
+  color: #0f172a;
 }
 .app-store-link:hover svg {
   transform: translate(2px, -2px);
@@ -215,12 +202,14 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .app-card.visible:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(22, 40, 48, 0.16);
+    box-shadow:
+      0 14px 32px rgba(15, 23, 42, 0.1),
+      0 2px 8px rgba(15, 23, 42, 0.04);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-card-gradient,
+  .app-card .liquid-glass__finish,
   .app-name,
   .app-tagline,
   .app-store-link,
@@ -235,12 +224,6 @@
   .app-store-link svg {
     transition: none;
     transform: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .app-card-gradient {
-    display: none;
   }
 }
 
